@@ -1,0 +1,22 @@
+Команды для миграций БД (golang-migrate, SQL в internal/dbmigrate/sql).
+
+Переменная окружения: POSTGRES_DSN (или .env в корне модуля с POSTGRES_DSN=...).
+Для job миграций в CI/CD достаточно только POSTGRES_DSN.
+
+Из корня репозитория (рядом с go.mod):
+
+  go run ./cmd/migrate
+
+Сборка бинарника и запуск:
+
+  go build -o bin/migrate ./cmd/migrate
+  ./bin/migrate
+
+Пример одной строки для CI (без .env):
+
+  POSTGRES_DSN='postgres://user:pass@host:5432/dbname?sslmode=require' go run ./cmd/migrate
+
+Docker Compose (Postgres уже поднят локально по docker-compose.yml):
+
+  docker compose up -d postgres
+  go run ./cmd/migrate
