@@ -184,5 +184,6 @@ func dotEnvPath() string {
 	if st, err := os.Stat(p); err == nil && !st.IsDir() {
 		return p
 	}
+
 	return ""
 }
