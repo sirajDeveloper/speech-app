@@ -12,4 +12,6 @@ CREATE TABLE IF NOT EXISTS meetings (
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+
 CREATE INDEX IF NOT EXISTS meetings_user_created ON meetings (user_id, created_at DESC);
+

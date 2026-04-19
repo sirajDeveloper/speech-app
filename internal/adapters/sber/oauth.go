@@ -83,6 +83,7 @@ func (o *OAuth) FetchAccessToken(ctx context.Context, oauthURL, authorizationBas
 	if ttl < 120 {
 		ttl = 120
 	}
+
 	return parsed.AccessToken, ttl, nil
 }
 
